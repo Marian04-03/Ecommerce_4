@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!--Manish Rai-->
+    <title>NayaPasal</title>
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: rgb(21, 232, 247);
+            padding: 10px 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        section {
+            padding: 30px 15px;
+        }
+
+        section h2 {
+            color: #cc0dfc;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            width: 100%;
+            max-width: 220px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .product h3 {
+            color: #333;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .product p {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #product {
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            margin: 30px 15px;
+            padding: 30px 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #product img {
+            border-radius: 8px;
+            margin: 15px 0;
+            max-width: 100%;
+        }
+
+        #product b {
+            color: #667eea;
+            font-size: 24px;
+        }
+
+        #contact {
+            background: white;
+            border-radius: 12px;
+            margin: 30px 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 30px;
+        }
+
+        /* TABLET DEVICES (768px and above) */
+        @media (min-width: 768px) {
+            header h1 {
+                font-size: 22px;
+                margin-bottom: 10px;
+            }
+
+            nav {
+                gap: 20px;
+            }
+
+            nav a {
+                padding: 8px 15px;
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 80px 30px;
+            }
+
+            .hero h2 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 40px 30px;
+            }
+
+            section h2 {
+                font-size: 32px;
+            }
+
+            .product {
+                width: 240px;
+            }
+
+            input,
+            textarea {
+                max-width: 400px;
+            }
+        }
+
+        /* DESKTOP DEVICES (1024px and above) */
+        @media (min-width: 1024px) {
+            header {
+                padding: 15px 30px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            nav {
+                gap: 30px;
+                justify-content: center;
+            }
+
+            nav a {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 100px 50px;
+            }
+
+            .hero h2 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 22px;
+            }
+
+            section {
+                padding: 50px 50px;
+            }
+
+            .products {
+                gap: 30px;
+            }
+
+            .product {
+                width: 260px;
+            }
+
+            #product {
+                margin: 40px auto;
+                max-width: 600px;
+            }
+
+            #product img {
+                max-width: 400px;
+            }
+
+            input,
+            textarea {
+                max-width: 500px;
+            }
+
+            footer {
+                padding: 30px 50px;
+            }
+        }
+
+        /* LARGE DESKTOP (1400px and above) */
+        @media (min-width: 1400px) {
+            .products {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            section {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .product {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NayaPasal</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#product">Product</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <h2>Welcome to NayaPasal</h2>
+        <p>Best products at best prices :) </p>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop">
+        <h2 style="text-align:center;">Products Available</h2>
+
+        <div class="products">
+            <div class="product">
+                <img
+                    src="data:image/jpeg;base64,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">
+                <h3>iPhone 15</h3>
+                <p>NPR 109,899</p>
+                <button><i class="fa fa-shopping-cart"></i> Buy</button>
+            </div>
+
+            <div class="product">
+                <img src="https://media.gadgetbytenepal.com/2024/09/iPhone-16-Pro-Max-Gold-Titanium.jpg">
+                <h3>iPhone 16 Pro Max</h3>
+                <p>NPR 129,895</p>
+                <button><i class="fa fa-shopping-cart"></i> Buy</button>
+            </div>
+            <div class="product">
+                <img src="data:image/jpeg;base64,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">
+                <h3>iPhone 13</h3>
+                <p>NPR 89,890</p>
+                <button><i class="fa fa-shopping-cart"></i> Buy</button>
+            </div>
+            <div class="product">
+                <img src="data:image/jpeg;base64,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">
+                <h3>AirPods 4</h3>
+                <p>NPR 39,700</p>
+                <button><i class="fa fa-shopping-cart"></i> Buy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT DETAIL -->
+    <section id="product" style="text-align:center; padding:20px;">
+        <h2>Product Detail</h2>
+        <p>Key Specifications
+            Display: 6.1-inch Super Retina XDR OLED with 2556 x 1179 pixel resolution at 460 ppi. It features the
+            Dynamic Island (replacing the notch) and reaches up to 2,000 nits peak outdoor brightness.
+            Performance: Powered by the A16 Bionic chip (4nm) with a 6-core CPU, 5-core GPU, and 16-core Neural Engine.
+            Memory & Storage: Equipped with 6GB RAM and available in 128GB, 256GB, and 512GB storage variants.
+            Camera System:
+            Main: 48MP (
+
+            aperture) with sensor-shift optical image stabilization.
+            Ultra Wide: 12MP (
+
+            ) with a 120° field of view.
+            Telephoto: 12MP 2x optical-quality telephoto enabled by the quad-pixel sensor.
+            Selfie: 12MP TrueDepth camera (
+
+            ) with autofocus.
+            Battery & Charging: 3,349mAh battery supporting 20W wired fast charging (up to 50% in 30 minutes) and 15W
+            MagSafe wireless charging.
+            Connectivity: Replaces the Lightning port with USB-C (USB 2.0 speeds). Includes 5G, Wi-Fi 6, and a
+            second-generation Ultra Wideband chip.
+            Apple Support
+            Apple Support
+            +13
+            Design & Build
+            Materials: Aerospace-grade aluminum frame with a Ceramic Shield front and a textured matte finish on the
+            color-infused glass back.
+            Durability: Rated IP68 for water and dust resistance (up to 6 meters for 30 minutes).
+            Colors: Available in Black, Blue, Green, Yellow, and Pink.
+            Safety & Features
+            Face ID: Secure facial recognition for unlocking and Apple Pay.
+            Emergency Features: Includes Crash Detection and Emergency SOS via satellite (availability varies by
+            region).
+            Software: Launched with iOS 17 and is compatible with the latest updates. </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 style="text-align:center;">Contact</h2>
+
+        <form>
+            <input type="text" placeholder="Your Name"><br>
+            <input type="email" placeholder="Your Email"><br>
+            <textarea placeholder="Message"></textarea><br>
+            <button>Send</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© NayaPasal. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
